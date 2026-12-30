@@ -51,7 +51,7 @@ export function JoinGallery() {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo.src} alt={photo.title} className="h-full w-full object-cover" />
+            <img src={photo.src} alt={photo.title} className="h-full w-full object-cover object-top" />
           </div>
           <button
             type="button"

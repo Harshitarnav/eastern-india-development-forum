@@ -705,7 +705,7 @@ export function HeroSection({ site }: HeroSectionProps) {
                 <img
                   src={imageSrc}
                   alt={hero.headline}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-navy-deep/55 via-transparent to-gold/10" />
                 <motion.div
@@ -788,7 +788,7 @@ export function HeroSection({ site }: HeroSectionProps) {
             <img
               src={imageSrc}
               alt={hero.headline}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-deep/70 via-navy-deep/25 to-transparent" />
             {metrics[0] && (

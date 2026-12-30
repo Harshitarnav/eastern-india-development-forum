@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { JoinBar } from "@/components/join/JoinBar";
 import { JoinForm } from "@/components/join/JoinForm";
 import { JoinGallery } from "@/components/join/JoinGallery";
@@ -34,15 +35,8 @@ export default function JoinPage() {
         <div className="absolute inset-0 eidf-depth" />
         <div className="relative z-10 mx-auto max-w-lg px-4 pb-10 pt-7">
           <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/logo.png"
-              alt="EIDF"
-              width={48}
-              height={48}
-              className="h-12 w-12 rounded-full bg-white object-contain p-0.5 ring-2 ring-gold/70"
-            />
-            <div className="min-w-0">
+            <BrandWordmark alt="EIDF" className="h-12" />
+            <div className="min-w-0 border-l border-gold/60 pl-3">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-soft">
                 Eastern India Development Forum
               </p>
@@ -121,8 +115,8 @@ export default function JoinPage() {
 
       <footer className="border-t border-line bg-navy-deep text-white">
         <div className="mx-auto max-w-lg px-4 py-8 text-sm leading-relaxed text-white/70">
-          <p className="font-display text-base font-bold text-white">Eastern India Development Forum</p>
-          <p className="font-hi mt-1 text-white/80">पूर्वी भारत विकास मंच</p>
+          <BrandWordmark variant="lockup" className="h-28" />
+          <p className="font-hi mt-4 text-white/80">पूर्वी भारत विकास मंच</p>
           <p className="mt-3">
             Umanand Auditorium, Diamond City, Oyna, Ranchi, Jharkhand 828134
           </p>

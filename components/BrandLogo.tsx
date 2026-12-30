@@ -28,7 +28,7 @@ export function BrandLogo({
   return (
     <div
       className={cn(
-        "relative shrink-0 overflow-hidden rounded-full bg-white p-0.5 shadow-md ring-2 ring-gold/60",
+        "relative shrink-0 overflow-hidden rounded-xl bg-white p-0.5 shadow-md ring-1 ring-navy/10",
         box,
         className
       )}
