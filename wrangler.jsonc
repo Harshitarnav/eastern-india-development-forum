@@ -20,9 +20,5 @@
   "vars": {
     "NEXTJS_ENV": "production",
     "NEXT_PUBLIC_SITE_URL": "https://eastern-india-development-forum.harshitarnav.workers.dev"
-  },
-  "routes": [
-    { "pattern": "eidf.info", "custom_domain": true },
-    { "pattern": "www.eidf.info", "custom_domain": true }
-  ]
+  }
 }

@@ -27,12 +27,61 @@ export default {
     if (request.method === "POST" && (url.pathname === "/send.php" || url.pathname === "/send")) {
       return handleSignup(request, env);
     }
+    if (request.method === "GET" && url.pathname === "/count") {
+      return signupCount(env);
+    }
     if (url.pathname === "/config.php" || url.pathname === "/signups.log") {
       return new Response("Not found", { status: 404 });
     }
     return env.ASSETS.fetch(request);
   },
 };
+
+// Below this the page shows no counter. The number is always the real one.
+const COUNT_VISIBLE_FROM = 100;
+
+const CREATE_SIGNUPS = `CREATE TABLE IF NOT EXISTS signups (
+  phone TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  state TEXT NOT NULL,
+  place TEXT NOT NULL,
+  intent TEXT NOT NULL,
+  email TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+)`;
+
+// One row per mobile number, so signing up twice counts once.
+async function saveSignup(env, row) {
+  if (!env.DB) return false;
+  const now = new Date().toISOString();
+  try {
+    await env.DB.batch([
+      env.DB.prepare(CREATE_SIGNUPS),
+      env.DB.prepare(
+        `INSERT INTO signups (phone, full_name, state, place, intent, email, created_at, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?7)
+         ON CONFLICT(phone) DO UPDATE SET full_name = ?2, state = ?3, place = ?4,
+           intent = ?5, email = COALESCE(?6, email), updated_at = ?7`
+      ).bind(row.phone, row.name, row.state, row.place, row.intent, row.email || null, now),
+    ]);
+    return true;
+  } catch (err) {
+    console.error("signup save failed", err);
+    return false;
+  }
+}
+
+async function signupCount(env) {
+  let count = null;
+  try {
+    const total = env.DB ? await env.DB.prepare("SELECT COUNT(*) AS n FROM signups").first("n") : 0;
+    if (total >= COUNT_VISIBLE_FROM) count = total;
+  } catch {
+    // The table does not exist until the first signup.
+  }
+  return Response.json({ count }, { headers: { "Cache-Control": "public, max-age=60" } });
+}
 
 async function handleSignup(request, env) {
   let body;
@@ -66,6 +115,8 @@ async function handleSignup(request, env) {
     return fail(400, "That email does not look right. ईमेल सही नहीं है।");
   }
 
+  const saved = await saveSignup(env, { phone, name, state, place, intent, email });
+
   const text = [
     "New EIDF signup",
     `Name: ${name}`,
@@ -82,6 +133,7 @@ async function handleSignup(request, env) {
     .filter(Boolean);
   const key = String(env.RESEND_API_KEY || "").trim();
   if (!key || recipients.length === 0) {
+    if (saved) return Response.json({ ok: true });
     return fail(500, "Mail is not configured.");
   }
 
@@ -96,7 +148,7 @@ async function handleSignup(request, env) {
       text
     );
   }
-  if (sent === 0) {
+  if (sent === 0 && !saved) {
     return fail(502, "Could not send just now. Please try again. अभी भेजा नहीं जा सका।");
   }
   return Response.json({ ok: true });
@@ -112,7 +164,7 @@ async function sendAll(key, from, recipients, subject, text) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ from, to: [to], subject, text }),
-      }).then((res) => res.ok)
+      }).then((res) => res.ok, () => false)
     )
   );
   return results.filter(Boolean).length;
