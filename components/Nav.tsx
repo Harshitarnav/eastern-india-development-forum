@@ -28,6 +28,7 @@ import {
   usePublicSite,
 } from "@/lib/cms/public-provider";
 import { GlobalSearch } from "./GlobalSearch";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { cn } from "@/lib/utils";
 import { useLenisLock } from "@/components/motion";
 
@@ -527,17 +528,10 @@ export const Nav: React.FC = () => {
           {/* Mobile */}
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 xl:hidden">
             <Link href="/" className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-[2px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={site.logo || "/images/logo.png"}
-                  alt="EIDF"
-                  className="h-full w-full rounded-full object-contain"
-                />
-              </span>
+              <BrandWordmark logo={site.logo} className="h-9" />
               {layout.showBrandText && (
-                <span className="truncate font-display text-base font-extrabold tracking-tight">
-                  {site.shortName || "EIDF"}
+                <span className="hidden truncate border-l border-gold/60 pl-3 font-display text-sm font-bold leading-tight tracking-tight sm:block">
+                  {brandName}
                 </span>
               )}
             </Link>
@@ -577,21 +571,13 @@ export const Nav: React.FC = () => {
             {/* Brand island */}
             <Link
               href="/"
-              className="nav-island group flex min-w-0 max-w-[11.5rem] shrink-0 items-center gap-3 rounded-2xl py-2 pl-2 pr-3 2xl:max-w-none 2xl:pr-4"
+              className="nav-island group flex min-w-0 max-w-[11.5rem] shrink-0 items-center gap-3 rounded-2xl px-3 py-2 2xl:max-w-none 2xl:pr-4"
             >
-              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white p-[3px] 2xl:h-11 2xl:w-11">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={site.logo || "/images/logo.png"}
-                  alt="EIDF"
-                  className="h-full w-full rounded-[0.6rem] object-contain"
-                />
-              </span>
+              <BrandWordmark logo={site.logo} className="h-9 2xl:h-10" />
               {layout.showBrandText && (
-                <div className="min-w-0">
+                <div className="hidden min-w-0 border-l border-gold/60 pl-3 2xl:block">
                   <div className="truncate font-display text-[13px] font-extrabold leading-tight tracking-tight text-white transition-colors group-hover:text-gold-soft 2xl:text-[14px]">
-                    <span className="2xl:hidden">{site.shortName || "EIDF"}</span>
-                    <span className="hidden 2xl:inline">{brandName}</span>
+                    {brandName}
                   </div>
                   {layout.brandTextMode === "full" && (
                     <div className="mt-0.5 hidden truncate text-[10px] text-white/40 2xl:block">
@@ -699,14 +685,7 @@ export const Nav: React.FC = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex min-w-0 items-center gap-2.5"
                   >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-[1.5px]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={site.logo || "/images/logo.png"}
-                        alt=""
-                        className="h-full w-full rounded-full object-contain"
-                      />
-                    </span>
+                    <BrandWordmark logo={site.logo} alt="" className="h-8" />
                     <span className="truncate text-[11px] font-bold uppercase tracking-[0.22em] text-white/55">
                       {site.shortName || "EIDF"}
                     </span>

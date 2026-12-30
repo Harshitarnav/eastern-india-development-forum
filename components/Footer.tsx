@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { MapPin, Mail, Phone, Loader2 } from "lucide-react";
+import { BrandWordmark } from "@/components/BrandWordmark";
 import { usePublicNav, usePublicSite } from "@/lib/cms/public-provider";
 import { sanitizeTel } from "@/lib/utils";
 
@@ -51,30 +52,14 @@ export const Footer: React.FC = () => {
       <div className="pointer-events-none absolute -bottom-24 left-1/2 h-64 w-[80%] -translate-x-1/2 rounded-full bg-gold/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 md:px-6 pt-16 pb-8">
-        <div className="mb-12 overflow-hidden">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold/80 mb-3">
-            Eastern India Development Forum
-          </p>
-          <div className="font-display text-display-xl font-extrabold text-white/8 select-none leading-none">
-            EIDF
-          </div>
-        </div>
-
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-3 mb-5">
-              <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white p-0.5 shadow-md ring-2 ring-gold/60">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={site.logo || "/images/logo.png"}
-                  alt="EIDF"
-                  className="h-full w-full rounded-full object-contain"
-                />
-              </span>
-              <span className="font-display text-base font-extrabold leading-tight">
-                {site.name}
-              </span>
-            </div>
+            <BrandWordmark
+              logo={site.logo}
+              variant="lockup"
+              alt={site.name}
+              className="mb-6 h-28"
+            />
             <p className="text-sm text-white/55 leading-relaxed mb-6 max-w-sm">
               {site.tagline}
             </p>
