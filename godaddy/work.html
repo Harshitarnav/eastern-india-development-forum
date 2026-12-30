@@ -54,7 +54,10 @@
       .soft { background: var(--cream); }
       .topics { columns: 1; margin: 1.5rem 0 0; padding: 0; list-style: none; }
       .topics li { padding: 0.7rem 0; border-top: 1px solid var(--line); font-weight: 600; break-inside: avoid; }
-      .with { margin-top: 2rem; max-width: 62ch; }
+      .partners { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+      .partners div { border-top: 3px solid var(--gold); padding-top: 1rem; }
+      .partners h3 { font-size: clamp(1.25rem, 2.4vw, 1.6rem); }
+      .partners p { margin-top: 0.4rem; color: var(--muted); }
       .grid { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
       figure { margin: 0; }
       figure img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0.5rem; background: var(--line); }
@@ -67,7 +70,7 @@
       footer .wrap { padding-top: 2.5rem; padding-bottom: 2.5rem; }
       footer img { height: 6.5rem; width: auto; margin-bottom: 1rem; }
       footer .regno { color: var(--gold-soft); }
-      @media (min-width: 40rem) { .grid { grid-template-columns: 1fr 1fr; } .topics { columns: 2; column-gap: 2.5rem; } .facts { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+      @media (min-width: 40rem) { .grid, .partners { grid-template-columns: 1fr 1fr; } .partners { gap: 2.5rem; } .topics { columns: 2; column-gap: 2.5rem; } .facts { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
       @media (min-width: 56rem) {
         .lead img { aspect-ratio: 21 / 9; object-position: 50% 62%; }
         .grid { grid-template-columns: repeat(3, 1fr); }
@@ -123,11 +126,21 @@
             <li>Sustainable Development Goals</li>
             <li>Good governance and public participation</li>
           </ul>
-          <p class="with">Held in association with <strong>Human Rights Front (HRF) India</strong>, <strong>Diya Seva Sansthan</strong>, and <strong>Umanand Foundation</strong>.</p>
         </div>
       </section>
 
-      <section>
+      <section id="partners">
+        <div class="wrap">
+          <h2>Our NGO partners</h2>
+          <p class="intro">Two organisations held the seminar with us, along with Umanand Foundation.</p>
+          <div class="partners">
+            <div><h3>Human Rights Front (HRF) India</h3><p>Represented at the seminar by its Chairperson, Shri Manoj Jena.</p></div>
+            <div><h3>Diya Seva Sansthan</h3><p>Represented at the seminar by its Secretary, Dr. Sita Kumari.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="soft">
         <div class="wrap">
           <h2>From the day</h2>
           <div class="grid">
@@ -141,7 +154,7 @@
         </div>
       </section>
 
-      <section class="soft">
+      <section>
         <div class="wrap duo">
           <figure><img loading="lazy" src="photos/eidf_01.jpg" width="1280" height="960" alt="A felicitation on stage at Sri Niladri Bije Mahotsav 2026" /></figure>
           <div>
@@ -151,7 +164,7 @@
         </div>
       </section>
 
-      <section>
+      <section class="soft">
         <div class="wrap duo">
           <figure><img loading="lazy" src="photos/eidf_02.jpg" width="1600" height="1200" alt="Seven members of the EIDF team standing together in a sunlit lobby" /></figure>
           <div>
