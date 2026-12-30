@@ -134,6 +134,8 @@
       .muted { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
       .photos { background: #fff; border-top: 1px solid var(--line); }
       .work-link { display: inline-block; margin-top: 0.6rem; color: var(--navy); font-weight: 700; text-decoration-color: var(--gold); text-underline-offset: 0.25em; }
+      .count { margin: 0.9rem 0 0; font-size: 0.95rem; color: rgba(255,255,255,0.85); }
+      .count strong { color: var(--gold-soft); font-size: 1.15rem; font-variant-numeric: tabular-nums; }
       .carousel { position: relative; margin-top: 1.25rem; }
       .frame {
         aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1rem;
@@ -177,6 +179,7 @@
         <p class="sub">Your name is enough to join the work. Choose your language, then leave your name.</p>
         <p class="sub hi">इस काम से जुड़ने के लिए आपका नाम काफ़ी है। भाषा चुनें, फिर अपना नाम लिखें।</p>
         <a class="btn" href="#signup">Join · जुड़ें</a>
+        <p class="count" id="count" hidden><strong id="count-n"></strong> people have signed up · <span class="hi">लोग जुड़ चुके हैं</span></p>
       </div>
     </header>
 
@@ -198,8 +201,8 @@
           <div class="fact"><dt><span class="k">Run by</span><span class="kh hi">संचालित</span></dt><dd>Umanand Eastern Foundation</dd></div>
           <div class="fact"><dt><span class="k">Chairman</span><span class="kh hi">अध्यक्ष</span></dt><dd>Shri Sanjeev Kumar</dd></div>
           <div class="fact"><dt><span class="k">Headquarters</span><span class="kh hi">मुख्यालय</span></dt><dd>Umanand Auditorium, Diamond City, Oyna, Ranchi, Jharkhand 828134</dd></div>
-          <p class="note">Offices also sit in Patna, Bhubaneswar, Kolkata, and Guwahati. The work covers Bihar, Jharkhand, Odisha, West Bengal, Assam, and the North East.</p>
-          <p class="note hi">पटना, भुवनेश्वर, कोलकाता और गुवाहाटी में भी कार्यालय हैं। काम बिहार, झारखंड, ओडिशा, पश्चिम बंगाल, असम और पूर्वोत्तर में है।</p>
+          <p class="note">The work covers Bihar, Jharkhand, Odisha, West Bengal, Assam, and the North East.</p>
+          <p class="note hi">काम बिहार, झारखंड, ओडिशा, पश्चिम बंगाल, असम और पूर्वोत्तर में है।</p>
         </div>
       </section>
 
@@ -264,7 +267,7 @@
       <section class="photos" aria-labelledby="photos-heading">
         <div class="wrap pad">
           <h2 id="photos-heading">Gallery</h2>
-          <a class="work-link" href="/work">See the National Seminar in Ranchi · <span class="hi">राष्ट्रीय संगोष्ठी देखें</span></a>
+          <a class="work-link" href="/work">See what we have done · <span class="hi">हमारा काम देखें</span></a>
           <div class="carousel">
             <div class="frame" id="photo-frame">
               <img id="photo" alt="" />
@@ -396,7 +399,7 @@
       const photos = [
         { src: "photos/hero-banner.jpg", alt: "Eastern India Development Forum" },
         { src: "photos/eidf_01.jpg", alt: "Felicitation on stage at Sri Niladri Bije Mahotsav 2026" },
-        { src: "photos/eidf_02.jpg", alt: "Group photograph" },
+        { src: "photos/eidf_02.jpg", alt: "The EIDF team" },
         { src: "photos/eidf_03.jpg", alt: "Everyone on stage at the National Seminar on Inclusive Development and Human Rights, Ranchi" },
         { src: "photos/eidf_04.jpg", alt: "Guests on stage at the National Seminar on Inclusive Development and Human Rights, Ranchi" },
         { src: "photos/eidf_05.jpg", alt: "Guests at the National Seminar on Inclusive Development and Human Rights, Ranchi" },
@@ -433,6 +436,13 @@
         touchX = null;
       });
       showPhoto(0);
+
+      fetch("/count").then((res) => res.json()).then((json) => {
+        if (!json.count) return;
+        const rounded = json.count >= 1000 ? Math.floor(json.count / 100) * 100 : json.count;
+        document.getElementById("count-n").textContent = rounded.toLocaleString("en-IN") + (rounded < json.count ? "+" : "");
+        document.getElementById("count").hidden = false;
+      }).catch(() => {});
 
       const bar = document.getElementById("join-bar");
       const signup = document.getElementById("signup");
