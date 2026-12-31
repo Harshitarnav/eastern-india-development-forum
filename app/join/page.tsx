@@ -17,7 +17,7 @@ const facts = [
     value: "Umanand Eastern Foundation",
   },
   {
-    en: "Chairman",
+    en: "President",
     hi: "अध्यक्ष",
     value: "Shri Sanjeev Kumar",
   },

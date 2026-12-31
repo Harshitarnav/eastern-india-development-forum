@@ -677,7 +677,7 @@ export const site = {
   ] as NewsItem[],
 
   leaders: [
-    { name: "Shri Sanjeev Kumar", role: "Chairman, EIDF · CMD, Diamond City Group", image: "/images/leaders/placeholder-male.png" },
+    { name: "Shri Sanjeev Kumar", role: "President, EIDF · CMD, Diamond City Group", image: "/images/leaders/placeholder-male.png" },
     { name: "Mr. Arnab Sinha", role: "Joint Director & Chief Operating Officer", image: "/images/leaders/placeholder-male.png" },
     { name: "Dr. Sita Kumari", role: "Senior Advisor — Human Rights & Inclusive Social Policy", image: "/images/leaders/placeholder-female.png" },
     { name: "Smt. Nesha Oraon, IRS", role: "Distinguished Policy Advisor", image: "/images/leaders/placeholder-female.png" },
